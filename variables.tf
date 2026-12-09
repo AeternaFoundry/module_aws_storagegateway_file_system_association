@@ -13,6 +13,10 @@ Optional:
     - tags_all
     - cache_attributes (block):
         - cache_stale_timeout_in_seconds (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +30,11 @@ EOT
     tags_all              = optional(map(string))
     cache_attributes = optional(object({
       cache_stale_timeout_in_seconds = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

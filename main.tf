@@ -16,5 +16,14 @@ resource "aws_storagegateway_file_system_association" "storagegateway_file_syste
       cache_stale_timeout_in_seconds = cache_attributes.value.cache_stale_timeout_in_seconds
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
